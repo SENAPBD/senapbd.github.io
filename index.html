@@ -3,204 +3,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SENAP BD - Smart Home Automation</title>
-<meta name="description" content="SENAP BD - স্মার্ট হোম অটোমেশন সিস্টেম। কণ্ঠস্বর ও ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ।">
+<meta name="theme-color" content="#0b2a5b">
+<title>SENAP BD - Smart Home Automation Shop</title>
+<meta name="description" content="SENAP BD - স্মার্ট হোম অটোমেশন সিস্টেম। মুখের কথা ও ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ। সারা বাংলাদেশে হোম ডেলিভারি।">
 <link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root{--bg:#0a1220;--card:#111c30;--line:#1f2f4d;--blue:#2d8cff;--green:#7ae82c;--text:#e8eefc;--mute:#9db0d0}
+:root{--b:#1677ff;--g:#22c55e;--bg:#f3f6fb;--c:#fff;--t:#16213a;--m:#667291;--l:#e3e9f4}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-body.lang-bn .en{display:none}
-body.lang-en .bn{display:none}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+body.lang-bn .en,body.lang-en .bn{display:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1050px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:10;background:rgba(10,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.brand img{width:42px;height:42px;border-radius:10px}
-.lang{background:transparent;border:1px solid var(--blue);color:var(--text);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
-.hero{text-align:center;padding:50px 0 40px;background:radial-gradient(circle at 50% 0,#12315f 0,transparent 65%)}
-.hero img{width:150px;border-radius:28px;box-shadow:0 0 40px rgba(45,140,255,.35)}
-.hero h1{font-size:clamp(24px,5vw,40px);margin:20px 0 10px;line-height:1.3}
-.grad{background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mute);max-width:620px;margin:0 auto 24px}
-.btn{display:inline-block;padding:12px 26px;border-radius:30px;font-weight:700;border:0;cursor:pointer;font-size:16px}
-.btn-main{background:linear-gradient(90deg,var(--blue),var(--green));color:#041018}
-.btn-wa{background:#25d366;color:#05220f}
-section{padding:46px 0}
-h2{font-size:clamp(22px,4vw,30px);text-align:center;margin-bottom:26px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card .ic{font-size:30px;margin-bottom:8px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--mute);font-size:15px}
-.pimg{height:190px;border-radius:12px;background:#0d1a30;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:14px;overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#0b2a5b,#0d5c4b);color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;flex:1}
+.brand img{width:40px;height:40px;border-radius:10px}
+.search{order:3;flex-basis:100%;display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:0 14px;color:var(--m)}
+.search input{flex:1;border:0;outline:0;padding:11px 0;background:transparent;color:var(--t);min-width:0}
+.hb{background:rgba(255,255,255,.15);color:#fff;border-radius:22px;padding:8px 14px;position:relative}
+.hb .cnt{position:absolute;top:-6px;right:-4px;background:#ff4d4f;color:#fff;border-radius:10px;font-size:11px;min-width:19px;padding:1px 5px;text-align:center}
+@media(min-width:760px){.search{order:0;flex-basis:auto;flex:2}.brand{flex:none}}
+.hero{background:linear-gradient(120deg,#0b2a5b 0,#1677ff 55%,#22c55e 130%);color:#fff;border-radius:20px;margin:14px 0;padding:34px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero .tx{flex:1;min-width:240px}
+.hero h1{font-size:clamp(22px,4.5vw,38px);line-height:1.25;margin-bottom:10px}
+.hero p{opacity:.92;margin-bottom:18px}
+.hero img{width:150px;border-radius:26px;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.b1{background:linear-gradient(90deg,var(--b),var(--g));color:#fff;border-radius:24px;padding:10px 20px;font-weight:700}
+.b2{background:#eaf2ff;color:var(--b);border-radius:24px;padding:10px 16px;font-weight:700}
+.b3{background:#fff;color:#0b2a5b;border-radius:26px;padding:12px 26px;font-weight:800}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.feat div{background:var(--c);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.feat i{font-size:22px;color:var(--b)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{background:var(--c);border:1px solid var(--l);border-radius:22px;padding:8px 16px;white-space:nowrap;color:var(--t)}
+.chip.on{background:var(--b);color:#fff;border-color:var(--b)}
+h2.st{font-size:clamp(20px,3.5vw,26px);margin:26px 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}}
+.pc{background:var(--c);border-radius:16px;overflow:hidden;border:1px solid var(--l);display:flex;flex-direction:column}
+.pimg{aspect-ratio:1/1;background:linear-gradient(135deg,#e9f1ff,#e9fbef);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .pimg img{width:100%;height:100%;object-fit:cover}
-.price{color:var(--green);font-weight:800;font-size:20px;margin:8px 0 14px}
-.ps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.ps .card h3{color:var(--blue)}
-.ps .card .sol{margin-top:8px;color:var(--green);font-size:15px}
-.pay{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
-.pay span{background:var(--card);border:1px solid var(--line);padding:8px 20px;border-radius:20px;font-weight:700}
-.center{text-align:center}
-.muted{color:var(--mute)}
-.contact{text-align:center}
-footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--mute);font-size:14px}
-.fab{position:fixed;right:16px;bottom:16px;background:#25d366;color:#05220f;font-weight:800;padding:13px 18px;border-radius:40px;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:20}
+.emo{font-size:64px}.emo.big{font-size:110px}
+.pb{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb h3{font-size:15px;line-height:1.35}
+.pr{color:#e8590c;font-weight:800;font-size:17px}
+.pr del{color:var(--m);font-weight:400;font-size:13px;margin-left:6px}
+.pa{display:flex;gap:6px;margin-top:auto}
+.pa button{flex:1;padding:9px 6px;font-size:13px}
+.empty{text-align:center;color:var(--m);padding:30px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:var(--c);border-radius:14px;padding:16px;border:1px solid var(--l)}
+.step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+.step p{color:var(--m);font-size:14px}
+details{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--m);margin-top:8px;font-size:15px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pay span{background:#fff;border:1px solid var(--l);border-radius:20px;padding:6px 16px;font-weight:700}
+.soc{display:flex;gap:12px;flex-wrap:wrap}
+.soc a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;transition:.2s}
+.soc a:hover{transform:translateY(-3px)}
+.about{background:var(--c);border-radius:16px;padding:20px;border:1px solid var(--l)}
+footer{background:#0b1a33;color:#c8d3ea;margin-top:34px;padding:26px 0;text-align:center;font-size:14px}
+footer .soc{justify-content:center;margin-bottom:14px}
+.fab{position:fixed;right:14px;bottom:14px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:25}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+.ov.open{display:flex}
+.box{background:#fff;border-radius:18px;max-width:780px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:18px}
+.ov.side{justify-content:flex-end;padding:0;align-items:stretch}
+.ov.side .box{max-width:420px;border-radius:0;max-height:100vh;height:100%}
+.x{position:absolute;top:10px;right:12px;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-size:16px;z-index:2}
+.pd{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.pd{grid-template-columns:1fr 1fr}}
+.gal{aspect-ratio:1/1;background:linear-gradient(135deg,#e9f1ff,#e9fbef);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.ths{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.ths img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid var(--l);cursor:pointer}
+.pd h2{font-size:22px;margin-bottom:6px}
+.pd ul{margin:10px 0 14px 18px;color:var(--m);font-size:15px}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l)}
+.ci .th{width:56px;height:56px;border-radius:10px;background:#eaf2ff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:26px;flex:none}
+.ci .th img{width:100%;height:100%;object-fit:cover}
+.ci .in{flex:1;font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;background:#eaf2ff;color:var(--b);font-weight:800}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+form label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:11px 12px;border:1px solid #cfd9ec;border-radius:10px;background:#fff}
+.ok{text-align:center;padding:10px 0}
+.ok i{font-size:56px;color:var(--g)}
+.note{background:#fff8e6;border:1px solid #ffe3a3;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body class="lang-bn">
 
 <header>
-<div class="wrap nav">
-  <a href="#top" class="brand"><img src="logo.png" alt="SENAP BD"><span>SENAP BD</span></a>
-  <button class="lang" id="langBtn">English</button>
+<div class="wrap top">
+  <a class="brand" href="#top"><img src="logo.png" alt="SENAP BD"><span>SENAP BD</span></a>
+  <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন..."></div>
+  <button class="hb" id="langBtn">English</button>
+  <button class="hb" id="cartBtn"><i class="fa-solid fa-cart-shopping"></i><span class="cnt" id="cnt">0</span></button>
 </div>
 </header>
 
-<div class="hero" id="top">
-<div class="wrap">
-  <img src="logo.png" alt="SENAP Home">
-  <h1>
-    <span class="bn">আর হাত দিয়ে নয়, <span class="grad">মুখের কথা বা ইশারাতেই</span> চলবে আপনার বাসা</span>
-    <span class="en">No more touching switches. Control your home with <span class="grad">your voice or a gesture</span></span>
-  </h1>
-  <p>
-    <span class="bn">লাইট, ফ্যান, টিভি, এসি, মোটর এবং আরও অনেক কিছু, কাছে বা দূর থেকে। ইন্টারনেট থাকুক বা না থাকুক, যেভাবে মন চায় সেভাবেই ব্যবহার করুন।</span>
-    <span class="en">Lights, fans, TV, AC, motors and more, from near or far. Works with or without internet, the way you like it.</span>
-  </p>
-  <a class="btn btn-main" href="#products"><span class="bn">প্রোডাক্ট দেখুন</span><span class="en">View Products</span></a>
-</div>
-</div>
+<div class="wrap" id="top">
 
-<section>
-<div class="wrap">
-  <h2><span class="bn">কেন SENAP BD?</span><span class="en">Why SENAP BD?</span></h2>
-  <div class="grid">
-    <div class="card"><div class="ic">🎙️</div><h3><span class="bn">কণ্ঠস্বরে নিয়ন্ত্রণ</span><span class="en">Voice Control</span></h3><p><span class="bn">মুখে বললেই লাইট, ফ্যান বা এসি চালু-বন্ধ।</span><span class="en">Just speak to switch lights, fans or AC on and off.</span></p></div>
-    <div class="card"><div class="ic">👋</div><h3><span class="bn">ইশারায় নিয়ন্ত্রণ</span><span class="en">Gesture Control</span></h3><p><span class="bn">হাতের ইশারাতেই ডিভাইস নিয়ন্ত্রণ।</span><span class="en">Control devices with a simple hand gesture.</span></p></div>
-    <div class="card"><div class="ic">📱</div><h3><span class="bn">কাছে বা দূরে</span><span class="en">Near or Far</span></h3><p><span class="bn">বাসায় থাকুন বা বাইরে, মোবাইল থেকে নিয়ন্ত্রণ।</span><span class="en">At home or away, control everything from your phone.</span></p></div>
-    <div class="card"><div class="ic">📶</div><h3><span class="bn">ইন্টারনেট থাকুক বা না থাকুক</span><span class="en">Online or Offline</span></h3><p><span class="bn">ইন্টারনেট না থাকলেও সিস্টেম কাজ করবে।</span><span class="en">Your system keeps working even without internet.</span></p></div>
-    <div class="card"><div class="ic">💡</div><h3><span class="bn">অনেক ডিভাইস</span><span class="en">Many Devices</span></h3><p><span class="bn">লাইট, ফ্যান, টিভি, এসি, মোটর ও আরও অনেক কিছু।</span><span class="en">Lights, fans, TV, AC, motors and much more.</span></p></div>
-    <div class="card"><div class="ic">🏠</div><h3><span class="bn">নিজের মতো করে</span><span class="en">Your Way</span></h3><p><span class="bn">যেভাবে মন চায় সেভাবেই সাজিয়ে ব্যবহার করুন।</span><span class="en">Set it up and use it exactly the way you want.</span></p></div>
+<div class="hero">
+  <div class="tx">
+    <h1><span class="bn">ঘর চলবে আপনার মুখের কথায় ও ইশারায়</span><span class="en">Run your home with your voice and a gesture</span></h1>
+    <p><span class="bn">লাইট, ফ্যান, টিভি, এসি, মোটর, কাছে বা দূর থেকে। ইন্টারনেট থাকুক বা না থাকুক।</span><span class="en">Lights, fan, TV, AC, motors, from near or far. With or without internet.</span></p>
+    <a class="b3" href="#products"><span class="bn">এখনই কিনুন</span><span class="en">Shop Now</span></a>
   </div>
+  <img src="logo.png" alt="SENAP HOME">
 </div>
+
+<div class="feat">
+  <div><i class="fa-solid fa-truck-fast"></i><span><span class="bn">সারা বাংলাদেশে হোম ডেলিভারি</span><span class="en">Home delivery all over Bangladesh</span></span></div>
+  <div><i class="fa-solid fa-wallet"></i><span><span class="bn">bKash, Nagad, Rocket পেমেন্ট</span><span class="en">Pay by bKash, Nagad, Rocket</span></span></div>
+  <div><i class="fa-solid fa-microphone-lines"></i><span><span class="bn">ভয়েস ও জেসচার কন্ট্রোল</span><span class="en">Voice and gesture control</span></span></div>
+  <div><i class="fa-solid fa-headset"></i><span><span class="bn">অর্ডারের পরেও সাপোর্ট</span><span class="en">Support after your order</span></span></div>
+</div>
+
+<div class="cats" id="cats"></div>
+
+<h2 class="st" id="products"><span class="bn">সব প্রোডাক্ট</span><span class="en">All Products</span></h2>
+<div class="grid" id="grid"></div>
+<div class="empty" id="none" style="display:none"><span class="bn">কিছু পাওয়া যায়নি</span><span class="en">Nothing found</span></div>
+
+<h2 class="st"><span class="bn">কীভাবে অর্ডার করবেন</span><span class="en">How to Order</span></h2>
+<div class="steps">
+  <div class="step"><b>1</b><h3><span class="bn">প্রোডাক্ট বেছে নিন</span><span class="en">Pick a product</span></h3><p><span class="bn">পছন্দের প্রোডাক্টে ক্লিক করে বিবরণ দেখুন, কার্টে যোগ করুন।</span><span class="en">Open a product, read details, add to cart.</span></p></div>
+  <div class="step"><b>2</b><h3><span class="bn">ফর্ম পূরণ করুন</span><span class="en">Fill the form</span></h3><p><span class="bn">নাম, ফোন নম্বর, ঠিকানা দিয়ে অর্ডার কনফার্ম করুন।</span><span class="en">Enter name, phone and address to confirm.</span></p></div>
+  <div class="step"><b>3</b><h3><span class="bn">পেমেন্ট ও ডেলিভারি</span><span class="en">Pay and receive</span></h3><p><span class="bn">bKash/Nagad/Rocket এ পেমেন্ট করুন, বাসায় পৌঁছে যাবে।</span><span class="en">Pay by bKash/Nagad/Rocket, delivered to your door.</span></p></div>
+</div>
+
+<h2 class="st"><span class="bn">প্রশ্নোত্তর ও সমস্যার সমাধান</span><span class="en">FAQ and Solutions</span></h2>
+<div id="faq"></div>
+
+<section id="revSec" style="display:none">
+<h2 class="st"><span class="bn">গ্রাহকদের মতামত</span><span class="en">Customer Reviews</span></h2>
+<div class="grid" id="revs"></div>
 </section>
 
-<section id="products">
-<div class="wrap">
-  <h2><span class="bn">আমাদের প্রোডাক্ট</span><span class="en">Our Products</span></h2>
-  <div class="grid" id="productList"></div>
+<h2 class="st"><span class="bn">আমাদের সম্পর্কে</span><span class="en">About Us</span></h2>
+<div class="about">
+  <p><span class="bn"><b>SENAP BD</b> এর স্বত্বাধিকারী মোহাম্মদ মোবারক ইসলাম ঈদুল। আমরা নিজেরা স্মার্ট হোম অটোমেশন সিস্টেম তৈরি করি, যেন আপনার বাসা হয় আরও আরামদায়ক ও আধুনিক।</span><span class="en"><b>SENAP BD</b> is owned by Mohammad Mobarak Islam Eidul. We build smart home automation systems ourselves, to make your home more comfortable and modern.</span></p>
+  <p style="margin:14px 0 8px;font-weight:700"><span class="bn">আমাদের সাথে যুক্ত হোন</span><span class="en">Follow us</span></p>
+  <div class="soc" id="soc1"></div>
 </div>
-</section>
 
-<section>
-<div class="wrap">
-  <h2><span class="bn">সম্ভাব্য সমস্যা ও আমাদের সমাধান</span><span class="en">Common Issues and Our Solutions</span></h2>
-  <div class="ps">
-    <div class="card"><h3><span class="bn">ইন্টারনেট চলে গেলে?</span><span class="en">Internet goes down?</span></h3><p class="sol"><span class="bn">অফলাইন মোডে লোকাল কন্ট্রোল চালু থাকে, তাই সিস্টেম বন্ধ হয় না।</span><span class="en">Offline local control keeps working, so nothing stops.</span></p></div>
-    <div class="card"><h3><span class="bn">কারেন্ট গিয়ে ফিরে এলে?</span><span class="en">Power cut and restore?</span></h3><p class="sol"><span class="bn">সিস্টেম নিজে থেকে চালু হয়ে আবার সংযোগ নেয়।</span><span class="en">The system restarts itself and reconnects automatically.</span></p></div>
-    <div class="card"><h3><span class="bn">ওয়াইফাই বারবার কেটে গেলে?</span><span class="en">Wi-Fi keeps dropping?</span></h3><p class="sol"><span class="bn">অটো রিকানেক্ট ফিচার ও সঠিক সিগন্যাল সেটআপ দেওয়া হয়।</span><span class="en">Auto-reconnect and proper signal setup are provided.</span></p></div>
-    <div class="card"><h3><span class="bn">ভয়েস কমান্ড না বুঝলে?</span><span class="en">Voice not recognized?</span></h3><p class="sol"><span class="bn">মোবাইল অ্যাপ বা ইশারা দিয়েও একই কাজ করা যায়।</span><span class="en">Use the mobile app or gestures for the same action.</span></p></div>
-    <div class="card"><h3><span class="bn">সেটআপে সমস্যা হলে?</span><span class="en">Trouble with setup?</span></h3><p class="sol"><span class="bn">WhatsApp এ যোগাযোগ করুন, আমরা সাপোর্ট দেব।</span><span class="en">Message us on WhatsApp and we will help you.</span></p></div>
-    <div class="card"><h3><span class="bn">নিরাপত্তা নিয়ে চিন্তা?</span><span class="en">Worried about safety?</span></h3><p class="sol"><span class="bn">নিরাপদ রিলে ও সঠিক ওয়্যারিং করে ডেলিভারি।</span><span class="en">Delivered with safe relays and proper wiring.</span></p></div>
-  </div>
 </div>
-</section>
-
-<section id="reviewSection" style="display:none">
-<div class="wrap">
-  <h2><span class="bn">গ্রাহকদের মতামত</span><span class="en">Customer Reviews</span></h2>
-  <div class="grid" id="reviewList"></div>
-</div>
-</section>
-
-<section id="order">
-<div class="wrap center">
-  <h2><span class="bn">অর্ডার ও পেমেন্ট</span><span class="en">Order and Payment</span></h2>
-  <p class="muted"><span class="bn">বাংলাদেশের যেকোনো জায়গা থেকে অর্ডার করুন। বাসায় ডেলিভারি দেওয়া হয়।</span><span class="en">Order from anywhere in Bangladesh. Home delivery available.</span></p>
-  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span></div>
-  <a class="btn btn-wa" id="waMain" href="#"><span class="bn">WhatsApp এ অর্ডার করুন</span><span class="en">Order on WhatsApp</span></a>
-</div>
-</section>
-
-<section class="contact">
-<div class="wrap">
-  <h2><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h2>
-  <p>WhatsApp / Phone: <a href="tel:+8801894056238"><b>01894 056238</b></a></p>
-</div>
-</section>
 
 <footer>
-<div class="wrap">
-  © <span id="yr"></span> SENAP BD |
-  <span class="bn">স্বত্বাধিকারী: মোহাম্মদ মোবারক ইসলাম ঈদুল</span>
-  <span class="en">Owner: Mohammad Mobarak Islam Eidul</span>
-</div>
+  <div class="soc" id="soc2"></div>
+  <div>© <span id="yr"></span> SENAP BD | <span class="bn">স্বত্বাধিকারী: মোহাম্মদ মোবারক ইসলাম ঈদুল</span><span class="en">Owner: Mohammad Mobarak Islam Eidul</span></div>
 </footer>
 
-<a class="fab" id="waFab" href="#">💬 WhatsApp</a>
+<a class="fab" id="fab" target="_blank" rel="noopener" href="#"><i class="fa-brands fa-whatsapp"></i></a>
+
+<div class="ov" id="pov"><div class="box"><button class="x" data-close>✕</button><div id="pbody"></div></div></div>
+<div class="ov side" id="cov"><div class="box"><button class="x" data-close>✕</button><div id="cbody"></div></div></div>
+<div class="ov" id="kov"><div class="box" style="max-width:520px"><button class="x" data-close>✕</button><div id="kbody"></div></div></div>
 
 <script>
-/* ====== এখানে আপনার তথ্য বদলান ====== */
-var WA = "8801894056238";
+/* ================= এখানে আপনার তথ্য বদলান ================= */
+var CFG = {
+  formKey: "",              // Web3Forms Access Key এখানে বসান (নিচের ধাপ দেখুন)
+  wa: "8801894056238"       // WhatsApp নম্বর (৮৮ সহ)
+};
 
+/* পেমেন্ট নম্বর: যেটার নম্বর দেবেন সেটাই অর্ডারের পর কাস্টমারকে দেখাবে */
+var PAY = [
+  {name:"bKash",  number:"", type:"Send Money"},
+  {name:"Nagad",  number:"", type:"Send Money"},
+  {name:"Rocket", number:"", type:"Send Money"}
+];
+
+/* সোশ্যাল লিংক: ফাঁকা ("") রাখলে আইকন দেখাবে না */
+var SOCIAL = [
+  {name:"WhatsApp", icon:"fa-brands fa-whatsapp",  color:"#25d366", url:"https://wa.me/8801894056238"},
+  {name:"Facebook", icon:"fa-brands fa-facebook-f",color:"#1877f2", url:""},
+  {name:"YouTube",  icon:"fa-brands fa-youtube",   color:"#ff0000", url:""},
+  {name:"Telegram", icon:"fa-brands fa-telegram",  color:"#27a7e7", url:""},
+  {name:"TikTok",   icon:"fa-brands fa-tiktok",    color:"#111111", url:""},
+  {name:"Email",    icon:"fa-solid fa-envelope",   color:"#ea4335", url:""}   /* যেমন "mailto:you@gmail.com" */
+];
+
+/* ক্যাটাগরি */
+var CATS = [
+  {id:"smart", icon:"fa-solid fa-house-signal", bn:"স্মার্ট হোম", en:"Smart Home"}
+];
+
+/* প্রোডাক্ট: price এ সংখ্যা দিন (যেমন 5000)। না দিলে "দামের জন্য যোগাযোগ" দেখাবে
+   img এ ছবির ফাইলের নাম দিন, যেমন ["p1.jpg","p1b.jpg"]। ছবি না থাকলে emoji দেখাবে */
 var PRODUCTS = [
   {
-    img: "",                 // ছবি দিলে এখানে নাম লিখুন, যেমন "product1.jpg"
-    bnName: "স্মার্ট হোম কন্ট্রোল সিস্টেম",
-    enName: "Smart Home Control System",
-    bnDesc: "মুখের কথা বা ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ। ইন্টারনেট থাকুক বা না থাকুক।",
-    enDesc: "Control lights, fan, TV, AC and motors by voice or gesture. Works with or without internet.",
-    bnPrice: "দামের জন্য যোগাযোগ করুন",   // দাম দিলে: "৳ ৫০০০"
-    enPrice: "Contact for price"            // দাম দিলে: "BDT 5000"
+    id:"p1", cat:"smart", emoji:"🏠", img:[],
+    bn:"স্মার্ট হোম কন্ট্রোল সিস্টেম",
+    en:"Smart Home Control System",
+    bnD:"মুখের কথা বা ইশারায় বাসার লাইট, ফ্যান, টিভি, এসি, মোটর ও আরও অনেক কিছু নিয়ন্ত্রণ করুন, কাছে বা দূর থেকে।",
+    enD:"Control your home's lights, fan, TV, AC, motors and more by voice or gesture, from near or far.",
+    price:null, old:null,
+    feat:[
+      ["মুখের কথায় নিয়ন্ত্রণ","Voice control"],
+      ["হাতের ইশারায় নিয়ন্ত্রণ","Gesture control"],
+      ["কাছে বা দূর থেকে মোবাইল কন্ট্রোল","Control from near or far by mobile"],
+      ["ইন্টারনেট থাকুক বা না থাকুক কাজ করে","Works with or without internet"],
+      ["লাইট, ফ্যান, টিভি, এসি, মোটর ও আরও","Lights, fan, TV, AC, motors and more"]
+    ]
   }
-  /* আরেকটি প্রোডাক্ট যোগ করতে উপরের } এর পর কমা দিয়ে একই ফরম্যাটে লিখুন */
 ];
 
 /* কাস্টমারের আসল রিভিউ পেলে এখানে যোগ করুন। ফাঁকা থাকলে সেকশন লুকানো থাকবে */
 var REVIEWS = [
-  // { name: "কাস্টমারের নাম", text: "তার মতামত" }
+  // {name:"কাস্টমারের নাম", text:"তার মতামত"}
 ];
-/* ==================================== */
 
-function wa(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg)}
+/* সমস্যা ও সমাধান (নিজের প্রোডাক্ট অনুযায়ী মিলিয়ে নিন) */
+var FAQ = [
+  ["ইন্টারনেট চলে গেলে কী হবে?","What if the internet goes down?","অফলাইন মোডে লোকাল কন্ট্রোল চালু থাকে।","Local control keeps working in offline mode."],
+  ["কারেন্ট গিয়ে ফিরে এলে?","After a power cut?","সিস্টেম নিজে থেকে চালু হয়ে আবার সংযোগ নেয়।","The system restarts and reconnects by itself."],
+  ["ভয়েস কমান্ড না বুঝলে?","If voice is not recognized?","মোবাইল অ্যাপ বা ইশারা দিয়ে একই কাজ করা যায়।","Use the mobile app or gesture for the same action."],
+  ["সেটআপে সাহায্য পাব?","Will I get setup help?","হ্যাঁ, যেকোনো সমস্যায় WhatsApp এ যোগাযোগ করুন।","Yes, message us on WhatsApp anytime."],
+  ["ডেলিভারি কোথায় কোথায়?","Where do you deliver?","বাংলাদেশের যেকোনো জায়গায় হোম ডেলিভারি।","Home delivery anywhere in Bangladesh."]
+];
+/* ========================================================== */
 
-var list=document.getElementById("productList");
-PRODUCTS.forEach(function(p){
-  var d=document.createElement("div");d.className="card";
-  var im=p.img?'<img src="'+p.img+'" alt="">':'🏠';
-  d.innerHTML='<div class="pimg">'+im+'</div>'+
-  '<h3><span class="bn">'+p.bnName+'</span><span class="en">'+p.enName+'</span></h3>'+
-  '<p><span class="bn">'+p.bnDesc+'</span><span class="en">'+p.enDesc+'</span></p>'+
-  '<div class="price"><span class="bn">'+p.bnPrice+'</span><span class="en">'+p.enPrice+'</span></div>'+
-  '<a class="btn btn-wa" target="_blank" href="'+wa("আসসালামু আলাইকুম, আমি এই প্রোডাক্টটি অর্ডার করতে চাই: "+p.bnName)+'"><span class="bn">অর্ডার করুন</span><span class="en">Order Now</span></a>';
-  list.appendChild(d);
-});
+var $=function(s){return document.querySelector(s)};
+function T(b,e){return '<span class="bn">'+b+'</span><span class="en">'+e+'</span>'}
+function money(n){return '৳ '+Number(n).toLocaleString('en-US')}
+function priceH(p){return p.price?money(p.price):T('দামের জন্য যোগাযোগ','Contact for price')}
+function byId(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
+function pic(p,big){return p.img&&p.img.length?'<img src="'+p.img[0]+'" alt="" loading="lazy">':'<span class="emo'+(big?' big':'')+'">'+(p.emoji||'📦')+'</span>'}
+function waLink(m){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m)}
 
-if(REVIEWS.length){
-  document.getElementById("reviewSection").style.display="block";
-  var rl=document.getElementById("reviewList");
-  REVIEWS.forEach(function(r){
-    var c=document.createElement("div");c.className="card";
-    c.innerHTML='<p>"'+r.text+'"</p><h3 style="margin-top:10px;font-size:15px">'+r.name+'</h3>';
-    rl.appendChild(c);
-  });
-}
+var cart={};
+try{cart=JSON.parse(localStorage.getItem('sbcart')||'{}')}catch(e){}
+function saveCart(){try{localStorage.setItem('sbcart',JSON.stringify(cart))}catch(e){}}
+var curCat='all',query='';
 
-var hello=wa("আসসালামু আলাইকুম, SENAP BD এর স্মার্ট হোম সিস্টেম সম্পর্কে জানতে চাই।");
-document.getElementById("waMain").href=hello;
-document.getElementById("waFab").href=hello;
-document.getElementById("yr").textContent=new Date().getFullYear();
+/* সোশ্যাল */
+var socH=SOCIAL.filter(function(s){return s.url}).map(function(s){
+  return '<a href="'+s.url+'" target="_blank" rel="noopener" title="'+s.name+'" style="background:'+s.color+'"><i class="'+s.icon+'"></i></a>'}).join('');
+$('#soc1').innerHTML=socH;$('#soc2').innerHTML=socH;
+$('#fab').href=waLink('আসসালামু আলাইকুম, SENAP BD এর প্রোডাক্ট সম্পর্কে জানতে চাই।');
+$('#yr').textContent=new Date().getFullYear();
 
-var btn=document.getElementById("langBtn");
-btn.onclick=function(){
-  var bn=document.body.classList.contains("lang-bn");
-  document.body.classList.toggle("lang-bn",!bn);
-  document.body.classList.toggle("lang-en",bn);
-  btn.textContent=bn?"বাংলা":"English";
-};
+/* FAQ */
+$('#faq').innerHTML=FAQ.map(function(f){return '<details><summary>'+T(f[0],f[1])+'</summary><p>'+T(f[2],f[3])+'</p></details>'}).join('');
+
+/* রিভিউ */
+if(REVIEWS.length){$('#revSec').style.display='block';
+  $('#revs').innerHTML=REVIEWS.map(function(r){return '<div class="step"><p style="color:var(--t)">"'+r.text+'"</p><h3 style="margin-top:8px;font-size:15px">'+r.name+'</h3></div>'}).join('')}
+
+/* ক্যাটাগরি */
+function renderCats(){
+  var all=[{id:'all',icon:'fa-solid fa-border-all',bn:'সব',en:'All'}].concat(CATS);
+  $('#cats').innerHTML=all.map(function(c){return '<button class="chip'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'"><i class="'+c.icon+'"></i> '+T(c.bn,c.en)+'</button>'}).join('')}
+$('#cats').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;renderCats();renderGrid()};
+
+/* প্রোডাক্ট গ্রিড */
+function renderGrid(){
+  var q=query.toLowerCase();
+  var list=PRODUCTS.filter(function(p){
+    return (curCat==='all'||p.cat===curCat)&&(!q||(p.bn+p.en+p.bnD+p.enD).toLowerCase().indexOf(q)>-1)});
+  $('#grid').innerHTML=list.map(function(p){
+    return '<div class="pc" data-id="'+p.id+'"><div class="pimg" data-open>'+pic(p)+'</div><div class="pb"><h3>'+T(p.bn,p.en)+'</h3><div class="pr">'+priceH(p)+(p.old?'<del>'+money(p.old)+'</del>':'')+'</div><div class="pa"><button class="b2" data-open>'+T('বিবরণ','Details')+'</button><button class="b1" data-add>'+T('কার্টে','Add')+'</button></div></div></div>'}).join('');
+  $('#none').style.display=list.length?'none':'block'}
+$('#q').oninput=function(){query=this.value;renderGrid()};
+$('#grid').onclick=function(e){
+  var c=e.target.closest('[data-id]');if(!c)return;var id=c.dataset.id;
+  if(e.target.closest('[data-add]')){addCart(id,true)}
+  else if(e.target.closest('[data-open]')){openP(id)}};
+
+/* প্রোডাক্ট ডিটেইল */
+function openP(id){
+  var p=byId(id),imgs=p.img||[];
+  var main=imgs.length?'<img id="mainImg" src="'+imgs[0]+'" alt="">':'<span class="emo big">'+(p.emoji||'📦')+'</span>';
+  var th=imgs.length>1?'<div class="ths">'+imgs.map(function(s){return '<img data-th src="'+s+'" alt="">'}).join('')+'</div>':'';
+  var ft=(p.feat||[]).length?'<ul>'+p.feat.map(function(f){return '<li>'+T(f[0],f[1])+'</li>'}).join('')+'</ul>':'';
+  $('#pbody').innerHTML='<div class="pd"><div><div class="gal">'+main+'</div>'+th+'</div><div><h2>'+T(p.bn,p.en)+'</h2><div class="pr" style="font-size:22px">'+priceH(p)+(p.old?'<del>'+money(p.old)+'</del>':'')+'</div><p style="color:var(--m);margin-top:8px">'+T(p.bnD,p.enD)+'</p>'+ft+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b2" data-add="'+p.id+'">'+T('কার্টে যোগ করুন','Add to cart')+'</button><button class="b1" data-buy="'+p.id+'">'+T('এখনই অর্ডার করুন','Order now')+'</button></div></div></div>';
+  $('#pov').classList.add('open')}
+$('#pbody').onclick=function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.th!==undefined){$('#mainImg').src=t.src;return}
+  var a=t.closest('[data-add]'),b=t.closest('[data-buy]');
+  if(a){addCart(a.dataset.add,false);$('#pov').classList.remove('open');openCart()}
+  if(b){addCart(b.dataset.buy,false);$('#pov').classList.remove('open');openCheckout()}};
+
+/* কার্ট */
+function addCart(id,open){cart[id]=(cart[id]||0)+1;saveCart();renderCart();if(open)openCart()}
+function count(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
+function renderCart(){
+  $('#cnt').textContent=count();
+  var ids=Object.keys(cart).filter(function(k){return byId(k)});
+  if(!ids.length){$('#cbody').innerHTML='<h3 style="margin-bottom:14px">'+T('আপনার কার্ট','Your Cart')+'</h3><div class="empty">'+T('কার্ট খালি','Cart is empty')+'</div>';return}
+  var total=0,unp=false;
+  var rows=ids.map(function(k){var p=byId(k),q=cart[k];if(p.price)total+=p.price*q;else unp=true;
+    return '<div class="ci" data-id="'+k+'"><div class="th">'+pic(p)+'</div><div class="in"><b>'+T(p.bn,p.en)+'</b><div class="pr" style="font-size:14px">'+priceH(p)+'</div></div><div class="qty"><button data-m>−</button><b>'+q+'</b><button data-p>+</button></div></div>'}).join('');
+  $('#cbody').innerHTML='<h3 style="margin-bottom:6px">'+T('আপনার কার্ট','Your Cart')+'</h3>'+rows+
+    '<div class="tot"><span>'+T('মোট','Total')+'</span><span>'+(total?money(total):'—')+'</span></div>'+
+    (unp?'<div class="note">'+T('যেসব প্রোডাক্টের দাম নেই, অর্ডারের পর ফোনে দাম জানানো হবে।','Prices for unpriced items will be confirmed by phone after ordering.')+'</div>':'')+
+    '<button class="b1" style="width:100%;margin-top:14px;padding:13px" data-co>'+T('অর্ডার করতে এগিয়ে যান','Proceed to Order')+'</button>'}
+$('#cbody').onclick=function(e){
+  var row=e.target.closest('[data-id]');
+  if(row){var id=row.dataset.id;
+    if(e.target.closest('[data-p]'))cart[id]++;
+    if(e.target.closest('[data-m]')){cart[id]--;if(cart[id]<1)delete cart[id]}
+    saveCart();renderCart()}
+  if(e.target.closest('[data-co]'))openCheckout()};
+function openCart(){renderCart();$('#cov').classList.add('open')}
+$('#cartBtn').onclick=openCart;
+
+/* চেকআউট */
+function openCheckout(){
+  if(!count()){return}
+  $('#cov').classList.remove('open');
+  var opts=PAY.map(function(p){return '<option>'+p.name+'</option>'}).join('');
+  $('#kbody').innerHTML='<h3 style="margin-bottom:4px">'+T('অর্ডার ফর্ম','Order Form')+'</h3><form id="ofm">'+
+  '<label>'+T('আপনার নাম','Your name')+'</label><input name="cn" required>'+
+  '<label>'+T('মোবাইল নম্বর','Mobile number')+'</label><input name="ph" type="tel" placeholder="01XXXXXXXXX" required>'+
+  '<label>'+T('সম্পূর্ণ ঠিকানা (গ্রাম/এলাকা, উপজেলা, জেলা)','Full address (area, upazila, district)')+'</label><textarea name="ad" rows="3" required></textarea>'+
+  '<label>'+T('পেমেন্ট মাধ্যম','Payment method')+'</label><select name="pm">'+opts+'</select>'+
+  '<label>'+T('পেমেন্টের TrxID (পেমেন্ট করে থাকলে)','Payment TrxID (if already paid)')+'</label><input name="tx">'+
+  '<label>'+T('অতিরিক্ত কথা (ঐচ্ছিক)','Note (optional)')+'</label><input name="nt">'+
+  '<button class="b1" type="submit" style="width:100%;margin-top:16px;padding:13px">'+T('অর্ডার কনফার্ম করুন','Confirm Order')+'</button></form>';
+  $('#ofm').onsubmit=submitOrder;
+  $('#kov').classList.add('open')}
+
+function submitOrder(e){
+  e.preventDefault();
+  var f=e.target.elements;
+  var d={name:f.cn.value.trim(),phone:f.ph.value.replace(/[\s+-]/g,'').replace(/^88/,''),addr:f.ad.value.trim(),pay:f.pm.value,trx:f.tx.value.trim(),note:f.nt.value.trim()};
+  if(!/^01\d{9}$/.test(d.phone)){alert('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)');return}
+  var oid='SB'+Date.now().toString().slice(-6),total=0;
+  var items=Object.keys(cart).filter(function(k){return byId(k)}).map(function(k){var p=byId(k),q=cart[k];if(p.price)total+=p.price*q;
+    return p.bn+' x '+q+' = '+(p.price?money(p.price*q):'দাম নিশ্চিত হবে')}).join('\n');
+  var text='অর্ডার নং: '+oid+'\nনাম: '+d.name+'\nফোন: '+d.phone+'\nঠিকানা: '+d.addr+'\nপেমেন্ট: '+d.pay+(d.trx?' (TrxID: '+d.trx+')':'')+'\n\n'+items+'\n\nমোট: '+(total?money(total):'নিশ্চিত হবে')+(d.note?'\nনোট: '+d.note:'');
+  var btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+  if(!CFG.formKey){window.open(waLink(text),'_blank');done(oid,d);return}
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:CFG.formKey,subject:'New Order '+oid+' - SENAP BD',from_name:'SENAP BD Website',message:text,customer_phone:d.phone})})
+  .then(function(r){return r.json()})
+  .then(function(j){if(j.success)done(oid,d);else throw 0})
+  .catch(function(){btn.disabled=false;alert('অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন অথবা WhatsApp এ জানান।')})}
+
+function done(oid,d){
+  cart={};saveCart();renderCart();
+  var pays=PAY.filter(function(p){return p.number}).map(function(p){return '<div class="pay"><span>'+p.name+'</span><span>'+p.number+' ('+p.type+')</span></div>'}).join('');
+  $('#kbody').innerHTML='<div class="ok"><i class="fa-solid fa-circle-check"></i><h3 style="margin:10px 0">'+T('অর্ডার গ্রহণ করা হয়েছে!','Order received!')+'</h3><p>'+T('অর্ডার নং','Order No')+': <b>'+oid+'</b></p><p style="color:var(--m);margin-top:6px">'+T('আমরা শীঘ্রই '+d.phone+' নম্বরে যোগাযোগ করব।','We will contact you soon on '+d.phone+'.')+'</p></div>'+
+  '<div class="note">'+(pays?T('পেমেন্ট করুন (অর্ডার নং রেফারেন্সে দিন):','Please pay (use order no as reference):')+pays:T('পেমেন্টের তথ্য আমরা ফোনে জানাব।','We will share payment details by phone.'))+'</div>'+
+  '<button class="b2" style="width:100%;margin-top:14px" data-close>'+T('বন্ধ করুন','Close')+'</button>'}
+
+/* বন্ধ করা */
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){
+    ['#pov','#cov','#kov'].forEach(function(s){$(s).classList.remove('open')})}});
+
+/* ভাষা */
+$('#langBtn').onclick=function(){
+  var bn=document.body.classList.contains('lang-bn');
+  document.body.classList.toggle('lang-bn',!bn);document.body.classList.toggle('lang-en',bn);
+  this.textContent=bn?'বাংলা':'English';
+  $('#q').placeholder=bn?'Search products...':'প্রোডাক্ট খুঁজুন...'};
+
+renderCats();renderGrid();renderCart();
 </script>
 </body>
 </html>
