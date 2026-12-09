@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENAP BD - Smart Home Automation</title>
+<meta name="description" content="SENAP BD - স্মার্ট হোম অটোমেশন সিস্টেম। কণ্ঠস্বর ও ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ।">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0a1220;--card:#111c30;--line:#1f2f4d;--blue:#2d8cff;--green:#7ae82c;--text:#e8eefc;--mute:#9db0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body.lang-bn .en{display:none}
+body.lang-en .bn{display:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(10,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand img{width:42px;height:42px;border-radius:10px}
+.lang{background:transparent;border:1px solid var(--blue);color:var(--text);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+.hero{text-align:center;padding:50px 0 40px;background:radial-gradient(circle at 50% 0,#12315f 0,transparent 65%)}
+.hero img{width:150px;border-radius:28px;box-shadow:0 0 40px rgba(45,140,255,.35)}
+.hero h1{font-size:clamp(24px,5vw,40px);margin:20px 0 10px;line-height:1.3}
+.grad{background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:620px;margin:0 auto 24px}
+.btn{display:inline-block;padding:12px 26px;border-radius:30px;font-weight:700;border:0;cursor:pointer;font-size:16px}
+.btn-main{background:linear-gradient(90deg,var(--blue),var(--green));color:#041018}
+.btn-wa{background:#25d366;color:#05220f}
+section{padding:46px 0}
+h2{font-size:clamp(22px,4vw,30px);text-align:center;margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ic{font-size:30px;margin-bottom:8px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+.pimg{height:190px;border-radius:12px;background:#0d1a30;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:14px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.price{color:var(--green);font-weight:800;font-size:20px;margin:8px 0 14px}
+.ps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ps .card h3{color:var(--blue)}
+.ps .card .sol{margin-top:8px;color:var(--green);font-size:15px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.pay span{background:var(--card);border:1px solid var(--line);padding:8px 20px;border-radius:20px;font-weight:700}
+.center{text-align:center}
+.muted{color:var(--mute)}
+.contact{text-align:center}
+footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--mute);font-size:14px}
+.fab{position:fixed;right:16px;bottom:16px;background:#25d366;color:#05220f;font-weight:800;padding:13px 18px;border-radius:40px;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:20}
+</style>
+</head>
+<body class="lang-bn">
+
+<header>
+<div class="wrap nav">
+  <a href="#top" class="brand"><img src="logo.png" alt="SENAP BD"><span>SENAP BD</span></a>
+  <button class="lang" id="langBtn">English</button>
+</div>
+</header>
+
+<div class="hero" id="top">
+<div class="wrap">
+  <img src="logo.png" alt="SENAP Home">
+  <h1>
+    <span class="bn">আর হাত দিয়ে নয়, <span class="grad">মুখের কথা বা ইশারাতেই</span> চলবে আপনার বাসা</span>
+    <span class="en">No more touching switches. Control your home with <span class="grad">your voice or a gesture</span></span>
+  </h1>
+  <p>
+    <span class="bn">লাইট, ফ্যান, টিভি, এসি, মোটর এবং আরও অনেক কিছু, কাছে বা দূর থেকে। ইন্টারনেট থাকুক বা না থাকুক, যেভাবে মন চায় সেভাবেই ব্যবহার করুন।</span>
+    <span class="en">Lights, fans, TV, AC, motors and more, from near or far. Works with or without internet, the way you like it.</span>
+  </p>
+  <a class="btn btn-main" href="#products"><span class="bn">প্রোডাক্ট দেখুন</span><span class="en">View Products</span></a>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+  <h2><span class="bn">কেন SENAP BD?</span><span class="en">Why SENAP BD?</span></h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🎙️</div><h3><span class="bn">কণ্ঠস্বরে নিয়ন্ত্রণ</span><span class="en">Voice Control</span></h3><p><span class="bn">মুখে বললেই লাইট, ফ্যান বা এসি চালু-বন্ধ।</span><span class="en">Just speak to switch lights, fans or AC on and off.</span></p></div>
+    <div class="card"><div class="ic">👋</div><h3><span class="bn">ইশারায় নিয়ন্ত্রণ</span><span class="en">Gesture Control</span></h3><p><span class="bn">হাতের ইশারাতেই ডিভাইস নিয়ন্ত্রণ।</span><span class="en">Control devices with a simple hand gesture.</span></p></div>
+    <div class="card"><div class="ic">📱</div><h3><span class="bn">কাছে বা দূরে</span><span class="en">Near or Far</span></h3><p><span class="bn">বাসায় থাকুন বা বাইরে, মোবাইল থেকে নিয়ন্ত্রণ।</span><span class="en">At home or away, control everything from your phone.</span></p></div>
+    <div class="card"><div class="ic">📶</div><h3><span class="bn">ইন্টারনেট থাকুক বা না থাকুক</span><span class="en">Online or Offline</span></h3><p><span class="bn">ইন্টারনেট না থাকলেও সিস্টেম কাজ করবে।</span><span class="en">Your system keeps working even without internet.</span></p></div>
+    <div class="card"><div class="ic">💡</div><h3><span class="bn">অনেক ডিভাইস</span><span class="en">Many Devices</span></h3><p><span class="bn">লাইট, ফ্যান, টিভি, এসি, মোটর ও আরও অনেক কিছু।</span><span class="en">Lights, fans, TV, AC, motors and much more.</span></p></div>
+    <div class="card"><div class="ic">🏠</div><h3><span class="bn">নিজের মতো করে</span><span class="en">Your Way</span></h3><p><span class="bn">যেভাবে মন চায় সেভাবেই সাজিয়ে ব্যবহার করুন।</span><span class="en">Set it up and use it exactly the way you want.</span></p></div>
+  </div>
+</div>
+</section>
+
+<section id="products">
+<div class="wrap">
+  <h2><span class="bn">আমাদের প্রোডাক্ট</span><span class="en">Our Products</span></h2>
+  <div class="grid" id="productList"></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2><span class="bn">সম্ভাব্য সমস্যা ও আমাদের সমাধান</span><span class="en">Common Issues and Our Solutions</span></h2>
+  <div class="ps">
+    <div class="card"><h3><span class="bn">ইন্টারনেট চলে গেলে?</span><span class="en">Internet goes down?</span></h3><p class="sol"><span class="bn">অফলাইন মোডে লোকাল কন্ট্রোল চালু থাকে, তাই সিস্টেম বন্ধ হয় না।</span><span class="en">Offline local control keeps working, so nothing stops.</span></p></div>
+    <div class="card"><h3><span class="bn">কারেন্ট গিয়ে ফিরে এলে?</span><span class="en">Power cut and restore?</span></h3><p class="sol"><span class="bn">সিস্টেম নিজে থেকে চালু হয়ে আবার সংযোগ নেয়।</span><span class="en">The system restarts itself and reconnects automatically.</span></p></div>
+    <div class="card"><h3><span class="bn">ওয়াইফাই বারবার কেটে গেলে?</span><span class="en">Wi-Fi keeps dropping?</span></h3><p class="sol"><span class="bn">অটো রিকানেক্ট ফিচার ও সঠিক সিগন্যাল সেটআপ দেওয়া হয়।</span><span class="en">Auto-reconnect and proper signal setup are provided.</span></p></div>
+    <div class="card"><h3><span class="bn">ভয়েস কমান্ড না বুঝলে?</span><span class="en">Voice not recognized?</span></h3><p class="sol"><span class="bn">মোবাইল অ্যাপ বা ইশারা দিয়েও একই কাজ করা যায়।</span><span class="en">Use the mobile app or gestures for the same action.</span></p></div>
+    <div class="card"><h3><span class="bn">সেটআপে সমস্যা হলে?</span><span class="en">Trouble with setup?</span></h3><p class="sol"><span class="bn">WhatsApp এ যোগাযোগ করুন, আমরা সাপোর্ট দেব।</span><span class="en">Message us on WhatsApp and we will help you.</span></p></div>
+    <div class="card"><h3><span class="bn">নিরাপত্তা নিয়ে চিন্তা?</span><span class="en">Worried about safety?</span></h3><p class="sol"><span class="bn">নিরাপদ রিলে ও সঠিক ওয়্যারিং করে ডেলিভারি।</span><span class="en">Delivered with safe relays and proper wiring.</span></p></div>
+  </div>
+</div>
+</section>
+
+<section id="reviewSection" style="display:none">
+<div class="wrap">
+  <h2><span class="bn">গ্রাহকদের মতামত</span><span class="en">Customer Reviews</span></h2>
+  <div class="grid" id="reviewList"></div>
+</div>
+</section>
+
+<section id="order">
+<div class="wrap center">
+  <h2><span class="bn">অর্ডার ও পেমেন্ট</span><span class="en">Order and Payment</span></h2>
+  <p class="muted"><span class="bn">বাংলাদেশের যেকোনো জায়গা থেকে অর্ডার করুন। বাসায় ডেলিভারি দেওয়া হয়।</span><span class="en">Order from anywhere in Bangladesh. Home delivery available.</span></p>
+  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span></div>
+  <a class="btn btn-wa" id="waMain" href="#"><span class="bn">WhatsApp এ অর্ডার করুন</span><span class="en">Order on WhatsApp</span></a>
+</div>
+</section>
+
+<section class="contact">
+<div class="wrap">
+  <h2><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h2>
+  <p>WhatsApp / Phone: <a href="tel:+8801894056238"><b>01894 056238</b></a></p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+  © <span id="yr"></span> SENAP BD |
+  <span class="bn">স্বত্বাধিকারী: মোহাম্মদ মোবারক ইসলাম ঈদুল</span>
+  <span class="en">Owner: Mohammad Mobarak Islam Eidul</span>
+</div>
+</footer>
+
+<a class="fab" id="waFab" href="#">💬 WhatsApp</a>
+
+<script>
+/* ====== এখানে আপনার তথ্য বদলান ====== */
+var WA = "8801894056238";
+
+var PRODUCTS = [
+  {
+    img: "",                 // ছবি দিলে এখানে নাম লিখুন, যেমন "product1.jpg"
+    bnName: "স্মার্ট হোম কন্ট্রোল সিস্টেম",
+    enName: "Smart Home Control System",
+    bnDesc: "মুখের কথা বা ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ। ইন্টারনেট থাকুক বা না থাকুক।",
+    enDesc: "Control lights, fan, TV, AC and motors by voice or gesture. Works with or without internet.",
+    bnPrice: "দামের জন্য যোগাযোগ করুন",   // দাম দিলে: "৳ ৫০০০"
+    enPrice: "Contact for price"            // দাম দিলে: "BDT 5000"
+  }
+  /* আরেকটি প্রোডাক্ট যোগ করতে উপরের } এর পর কমা দিয়ে একই ফরম্যাটে লিখুন */
+];
+
+/* কাস্টমারের আসল রিভিউ পেলে এখানে যোগ করুন। ফাঁকা থাকলে সেকশন লুকানো থাকবে */
+var REVIEWS = [
+  // { name: "কাস্টমারের নাম", text: "তার মতামত" }
+];
+/* ==================================== */
+
+function wa(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg)}
+
+var list=document.getElementById("productList");
+PRODUCTS.forEach(function(p){
+  var d=document.createElement("div");d.className="card";
+  var im=p.img?'<img src="'+p.img+'" alt="">':'🏠';
+  d.innerHTML='<div class="pimg">'+im+'</div>'+
+  '<h3><span class="bn">'+p.bnName+'</span><span class="en">'+p.enName+'</span></h3>'+
+  '<p><span class="bn">'+p.bnDesc+'</span><span class="en">'+p.enDesc+'</span></p>'+
+  '<div class="price"><span class="bn">'+p.bnPrice+'</span><span class="en">'+p.enPrice+'</span></div>'+
+  '<a class="btn btn-wa" target="_blank" href="'+wa("আসসালামু আলাইকুম, আমি এই প্রোডাক্টটি অর্ডার করতে চাই: "+p.bnName)+'"><span class="bn">অর্ডার করুন</span><span class="en">Order Now</span></a>';
+  list.appendChild(d);
+});
+
+if(REVIEWS.length){
+  document.getElementById("reviewSection").style.display="block";
+  var rl=document.getElementById("reviewList");
+  REVIEWS.forEach(function(r){
+    var c=document.createElement("div");c.className="card";
+    c.innerHTML='<p>"'+r.text+'"</p><h3 style="margin-top:10px;font-size:15px">'+r.name+'</h3>';
+    rl.appendChild(c);
+  });
+}
+
+var hello=wa("আসসালামু আলাইকুম, SENAP BD এর স্মার্ট হোম সিস্টেম সম্পর্কে জানতে চাই।");
+document.getElementById("waMain").href=hello;
+document.getElementById("waFab").href=hello;
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+var btn=document.getElementById("langBtn");
+btn.onclick=function(){
+  var bn=document.body.classList.contains("lang-bn");
+  document.body.classList.toggle("lang-bn",!bn);
+  document.body.classList.toggle("lang-en",bn);
+  btn.textContent=bn?"বাংলা":"English";
+};
+</script>
+</body>
+</html>
