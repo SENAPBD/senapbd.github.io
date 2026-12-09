@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SENAP BD Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif;background:#f3f6fb;color:#16213a;line-height:1.5}
+.w{max-width:760px;margin:0 auto;padding:12px}
+h2{font-size:18px;margin:6px 0 10px}
+button,input,select,textarea{font:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cfd9ec;border-radius:10px;background:#fff;margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:#eaf2ff;color:#1677ff}
+.pri{background:linear-gradient(90deg,#1677ff,#22c55e);color:#fff}
+.red{background:#ffe9e9;color:#d92d20}
+.card{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:14px;margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0b2a5b;color:#fff;padding:12px}
+.bar button{background:rgba(255,255,255,.18);color:#fff}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:#1677ff;color:#fff}
+.row{display:flex;gap:10px;align-items:center}
+.row img{width:60px;height:60px;border-radius:10px;object-fit:cover;background:#eaf2ff;flex:none}
+.row .i{flex:1;min-width:0}
+.sm{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sm button,.sm a{padding:7px 12px;font-size:13px;border-radius:8px}
+.sm a{background:#eaf2ff;color:#1677ff;text-decoration:none;font-weight:700}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.prev div{position:relative}
+.prev img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.prev b{position:absolute;top:-6px;right:-6px;background:#d92d20;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;cursor:pointer;font-size:13px;line-height:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#d92d20;font-size:14px;margin-bottom:8px}
+.badge{display:inline-block;background:#eaf2ff;color:#1677ff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="login" class="w" style="max-width:420px;margin-top:60px">
+  <div class="card">
+    <h2>SENAP BD Admin লগইন</h2>
+    <form id="lf">
+      <label>ইমেইল</label><input id="em" type="email" required>
+      <label>পাসওয়ার্ড</label><input id="pw" type="password" required>
+      <div class="err" id="le"></div>
+      <button class="pri" style="width:100%" type="submit">লগইন</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+<div class="bar"><b>SENAP BD Admin</b><button id="out">লগআউট</button></div>
+<div class="w">
+  <div class="tabs">
+    <button data-tab="tp" class="on">প্রোডাক্ট</button>
+    <button data-tab="to">অর্ডার <span class="badge" id="ocnt">0</span></button>
+    <button data-tab="ts">সেটিংস</button>
+  </div>
+
+  <div id="tp">
+    <div class="card">
+      <h2 id="ftitle">নতুন প্রোডাক্ট</h2>
+      <form id="pf">
+        <label>নাম (বাংলা)</label><input id="pbn" required>
+        <label>নাম (English, না দিলে বাংলাই দেখাবে)</label><input id="pen">
+        <label>বিবরণ (বাংলা)</label><textarea id="pbd" rows="3"></textarea>
+        <label>বিবরণ (English, ঐচ্ছিক)</label><textarea id="ped" rows="3"></textarea>
+        <label>ক্যাটাগরি (যেমন: স্মার্ট হোম)</label><input id="pcat">
+        <div class="g2">
+          <div><label>দাম (৳)</label><input id="ppr" type="number" min="0" inputmode="numeric"></div>
+          <div><label>আগের দাম (ঐচ্ছিক)</label><input id="pold" type="number" min="0" inputmode="numeric"></div>
+        </div>
+        <label>ফিচার (প্রতি লাইনে একটি)</label><textarea id="pft" rows="4"></textarea>
+        <label>ছবি (সর্বোচ্চ ৪টি, প্রথমটি মূল ছবি)</label>
+        <input id="pfile" type="file" accept="image/*" multiple>
+        <div class="prev" id="prev"></div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="pshow" type="checkbox" checked style="width:auto;margin:0"> সাইটে দেখান</label>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="pri" id="psave" type="submit">সেভ করুন</button>
+          <button type="button" id="pcancel" hidden>বাতিল</button>
+        </div>
+      </form>
+    </div>
+    <h2>আপনার প্রোডাক্ট</h2>
+    <div id="plist"></div>
+  </div>
+
+  <div id="to" hidden>
+    <h2>অর্ডার সমূহ</h2>
+    <div id="olist"></div>
+  </div>
+
+  <div id="ts" hidden>
+    <div class="card">
+      <h2>সাইট সেটিংস</h2>
+      <form id="sf">
+        <label>WhatsApp নম্বর (৮৮ সহ)</label><input id="swa" placeholder="8801894056238">
+        <label>bKash নম্বর</label><input id="sbk">
+        <label>Nagad নম্বর</label><input id="sng">
+        <label>Rocket নম্বর</label><input id="srk">
+        <label>Facebook লিংক</label><input id="sfb" placeholder="https://facebook.com/...">
+        <label>YouTube লিংক</label><input id="syt">
+        <label>Telegram লিংক</label><input id="stg">
+        <label>TikTok লিংক</label><input id="stt">
+        <label>ইমেইল</label><input id="sem">
+        <label>আমাদের সম্পর্কে (ঐচ্ছিক, না দিলে ডিফল্ট লেখা)</label><textarea id="sabout" rows="3"></textarea>
+        <button class="pri" type="submit">সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {firebaseConfig} from "./config.js";
+
+var app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){return v===''||v==null?null:Number(v)}
+var editId=null,imgs=[],plist=[];
+
+onAuthStateChanged(auth,function(u){
+  $('#login').hidden=!!u;$('#app').hidden=!u;
+  if(u){loadP();loadO();loadS()}});
+$('#lf').onsubmit=async function(e){
+  e.preventDefault();$('#le').textContent='';
+  try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)}
+  catch(x){$('#le').textContent='ইমেইল বা পাসওয়ার্ড ভুল'}};
+$('#out').onclick=function(){signOut(auth)};
+
+document.querySelector('.tabs').onclick=function(e){
+  var b=e.target.closest('[data-tab]');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  ['tp','to','ts'].forEach(function(id){$('#'+id).hidden=(id!==b.dataset.tab)})};
+
+/* ছবি ছোট করা */
+function shrink(src,max,q){return new Promise(function(res,rej){
+  function go(url){var im=new Image();im.onload=function(){
+    var s=Math.min(1,max/Math.max(im.width,im.height));
+    var c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};
+    im.onerror=rej;im.src=url}
+  if(typeof src==='string')go(src);
+  else{var r=new FileReader();r.onload=function(){go(r.result)};r.readAsDataURL(src)}})}
+
+function renderPrev(){
+  $('#prev').innerHTML=imgs.map(function(s,i){return '<div><img src="'+s+'"><b data-rm="'+i+'">×</b></div>'}).join('')}
+$('#prev').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;imgs.splice(+b.dataset.rm,1);renderPrev()};
+$('#pfile').onchange=async function(){
+  var files=Array.prototype.slice.call(this.files);
+  for(var i=0;i<files.length;i++){
+    if(imgs.length>=4){alert('সর্বোচ্চ ৪টি ছবি');break}
+    try{imgs.push(await shrink(files[i],800,.72))}catch(x){alert('ছবিটি পড়া যায়নি')}}
+  this.value='';renderPrev()};
+
+/* প্রোডাক্ট */
+function resetForm(){
+  editId=null;imgs=[];$('#pf').reset();$('#pshow').checked=true;
+  $('#ftitle').textContent='নতুন প্রোডাক্ট';$('#pcancel').hidden=true;renderPrev()}
+$('#pcancel').onclick=resetForm;
+
+async function loadP(){
+  var q=await getDocs(collection(db,'products'));
+  plist=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (b.t||0)-(a.t||0)});
+  $('#plist').innerHTML=plist.length?plist.map(function(p){
+    return '<div class="card" data-id="'+p.id+'"><div class="row"><img src="'+(p.thumb||'')+'" alt=""><div class="i"><b>'+esc(p.bn)+'</b><div>'+(p.price?'৳ '+p.price:'দাম নেই')+' '+(p.show===false?'<span class="badge">লুকানো</span>':'')+'</div></div></div><div class="sm"><button data-edit>এডিট</button><button data-tog>'+(p.show===false?'দেখান':'লুকান')+'</button><button class="red" data-del>মুছুন</button></div></div>'}).join(''):'<div class="card">এখনো কোনো প্রোডাক্ট নেই। উপরের ফর্মে যোগ করুন।</div>'}
+
+$('#plist').onclick=async function(e){
+  var c=e.target.closest('[data-id]');if(!c)return;
+  var p=plist.filter(function(x){return x.id===c.dataset.id})[0];
+  if(e.target.closest('[data-edit]')){
+    editId=p.id;imgs=(p.imgs||[]).slice();
+    $('#pbn').value=p.bn||'';$('#pen').value=p.en||'';$('#pbd').value=p.bnD||'';$('#ped').value=p.enD||'';
+    $('#pcat').value=p.cat||'';$('#ppr').value=p.price||'';$('#pold').value=p.old||'';
+    $('#pft').value=(p.feat||[]).join('\n');$('#pshow').checked=p.show!==false;
+    $('#ftitle').textContent='এডিট করছেন';$('#pcancel').hidden=false;renderPrev();
+    window.scrollTo({top:0,behavior:'smooth'})}
+  if(e.target.closest('[data-tog]')){await updateDoc(doc(db,'products',p.id),{show:p.show===false});loadP()}
+  if(e.target.closest('[data-del]')){if(confirm('"'+p.bn+'" মুছে ফেলবেন?')){await deleteDoc(doc(db,'products',p.id));loadP()}}};
+
+$('#pf').onsubmit=async function(e){
+  e.preventDefault();var b=$('#psave');b.disabled=true;
+  try{
+    var old=editId?plist.filter(function(x){return x.id===editId})[0]:null;
+    var thumb=imgs.length?await shrink(imgs[0],360,.7):'';
+    var d={bn:$('#pbn').value.trim(),en:$('#pen').value.trim(),bnD:$('#pbd').value.trim(),enD:$('#ped').value.trim(),
+      cat:$('#pcat').value.trim(),price:num($('#ppr').value),old:num($('#pold').value),
+      feat:$('#pft').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),
+      imgs:imgs,thumb:thumb,show:$('#pshow').checked,t:old&&old.t?old.t:Date.now()};
+    if(JSON.stringify(d).length>950000){alert('ছবিগুলো বেশি বড়। কম ছবি দিন।');b.disabled=false;return}
+    if(editId)await setDoc(doc(db,'products',editId),d);else await addDoc(collection(db,'products'),d);
+    resetForm();await loadP();alert('সেভ হয়েছে');
+  }catch(x){alert('সেভ হয়নি: '+x.message)}
+  b.disabled=false};
+
+/* অর্ডার */
+var ST={new:'নতুন',confirmed:'কনফার্মড',shipped:'পাঠানো হয়েছে',done:'ডেলিভারি হয়েছে',cancel:'বাতিল'};
+async function loadO(){
+  var q=await getDocs(collection(db,'orders'));
+  var list=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (b.t&&b.t.seconds||0)-(a.t&&a.t.seconds||0)});
+  $('#ocnt').textContent=list.filter(function(o){return o.status==='new'}).length;
+  $('#olist').innerHTML=list.length?list.map(function(o){
+    var dt=o.t&&o.t.seconds?new Date(o.t.seconds*1000).toLocaleString('bn-BD'):'';
+    var its=(o.items||[]).map(function(i){return esc(i.name)+' × '+i.qty+(i.price?' = ৳ '+(i.price*i.qty):'')}).join('<br>');
+    var opts=Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(o.status===k?' selected':'')+'>'+ST[k]+'</option>'}).join('');
+    return '<div class="card" data-id="'+o.id+'"><b>'+esc(o.no)+'</b> <span class="badge">'+(ST[o.status]||o.status)+'</span> <small>'+dt+'</small><div style="margin-top:6px"><b>'+esc(o.name)+'</b><br>'+esc(o.phone)+'<br>'+esc(o.addr)+'</div><div style="margin-top:6px">'+its+'</div><div style="margin-top:6px"><b>মোট: '+(o.total?'৳ '+o.total:'দাম নিশ্চিত হবে')+'</b><br>পেমেন্ট: '+esc(o.pay)+(o.trx?' (TrxID: '+esc(o.trx)+')':'')+(o.note?'<br>নোট: '+esc(o.note):'')+'</div><div class="sm"><select data-st style="width:auto;margin:0">'+opts+'</select><a href="tel:'+esc(o.phone)+'">কল</a><a target="_blank" href="https://wa.me/88'+esc(o.phone)+'">WhatsApp</a><button class="red" data-del>মুছুন</button></div></div>'}).join(''):'<div class="card">এখনো কোনো অর্ডার আসেনি।</div>'}
+$('#olist').onchange=async function(e){
+  var s=e.target.closest('[data-st]');if(!s)return;
+  await updateDoc(doc(db,'orders',s.closest('[data-id]').dataset.id),{status:s.value});loadO()};
+$('#olist').onclick=async function(e){
+  var d=e.target.closest('[data-del]');if(!d)return;
+  if(confirm('এই অর্ডার মুছবেন?')){await deleteDoc(doc(db,'orders',d.closest('[data-id]').dataset.id));loadO()}};
+
+/* সেটিংস */
+var SF={swa:'wa',sbk:'bk',sng:'ng',srk:'rk',sfb:'fb',syt:'yt',stg:'tg',stt:'tt',sem:'em',sabout:'about'};
+async function loadS(){
+  var s=await getDoc(doc(db,'settings','site'));var d=s.exists()?s.data():{};
+  Object.keys(SF).forEach(function(id){$('#'+id).value=d[SF[id]]||''})}
+$('#sf').onsubmit=async function(e){
+  e.preventDefault();var d={};
+  Object.keys(SF).forEach(function(id){d[SF[id]]=$('#'+id).value.trim()});
+  try{await setDoc(doc(db,'settings','site'),d);alert('সেভ হয়েছে')}catch(x){alert('সেভ হয়নি: '+x.message)}};
+</script>
+</body>
+</html>
